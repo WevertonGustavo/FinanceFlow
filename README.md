@@ -16,6 +16,7 @@ FinanceFlow is a command-line application designed to help users manage their pe
 - Export transactions to CSV.
 - Generate monthly financial summaries.
 - Generate expense reports by category.
+- Display financial charts directly in the terminal.
 - Store financial data using SQLite.
 - Validate monetary values and user input.
 - Automated tests using Python's unittest framework.
@@ -34,7 +35,8 @@ FinanceFlow is a command-line application designed to help users manage their pe
 FinanceFlow/
 ├── tests/
 │   ├── test_database.py
-│   └── test_export.py
+│   ├── test_export.py
+│   └── test_charts.py
 ├── exports/
 ├── .gitignore
 ├── main.py
@@ -42,6 +44,7 @@ FinanceFlow/
 ├── transactions.py
 ├── reports.py
 ├── export.py
+├── charts.py
 └── README.md
 ```
 

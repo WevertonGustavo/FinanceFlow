@@ -2,7 +2,9 @@ from database import (
     consultar_transacoes,
     calcular_totais,
     filtrar_transacoes,
-    filtrar_transacoes_por_periodo
+    filtrar_transacoes_por_periodo,
+    consultar_resumo_mensal,
+    consultar_despesas_por_categoria
 )
 import sqlite3
 from datetime import datetime
@@ -161,4 +163,53 @@ def pesquisar_por_periodo():
 
     print("\n===========================================")
 
+
+def exibir_resumo_mensal():
+    print("\n========== RESUMO MENSAL ==========")
+
+    try:
+        resumos = consultar_resumo_mensal()
+
+    except sqlite3.Error:
+        print("Não foi possível consultar o resumo mensal.")
+        return
+
+    if not resumos:
+        print("Nenhuma transação cadastrada.")
+        return
+
+    for mes, receitas, despesas in resumos:
+        saldo = receitas - despesas
+
+        print(f"\nMês: {mes}")
+        print(f"Receitas: R$ {receitas / 100:.2f}")
+        print(f"Despesas: R$ {despesas / 100:.2f}")
+        print(f"Saldo: R$ {saldo / 100:.2f}")
+
+    print("\n===================================")
+
+def exibir_despesas_por_categoria():
+    print("\n====== DESPESAS POR CATEGORIA ======")
+
+    try:
+        despesas = consultar_despesas_por_categoria()
+
+    except sqlite3.Error:
+        print("Não foi possível consultar as despesas por categoria.")
+        return
+
+    if not despesas:
+        print("Nenhuma despesa cadastrada.")
+        return
+
+    total_geral = 0
+
+    for categoria, valor_centavos in despesas:
+        valor = valor_centavos / 100
+        total_geral += valor_centavos
+
+        print(f"\n{categoria}: R$ {valor:.2f}")
+
+    print(f"\nTotal de despesas: R$ {total_geral / 100:.2f}")
+    print("====================================")
 

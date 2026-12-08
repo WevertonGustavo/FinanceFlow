@@ -1,12 +1,17 @@
 
+from charts import exibir_grafico_financeiro
+from export import exportar_transacoes_csv
 from database import criar_tabela
 
 from reports import (
     consultar_saldo,
     listar_transacoes,
     pesquisar_transacoes,
-    pesquisar_por_periodo
+    pesquisar_por_periodo,
+    exibir_resumo_mensal,
+    exibir_despesas_por_categoria
 )
+
 
 from transactions import (
     registrar_transacao,
@@ -28,7 +33,12 @@ def exibir_menu():
     print("6 - Excluir transação")
     print("7 - Pesquisar transações")
     print("8 - Pesquisar por período")
-    print("9 - Sair")
+    print("9 - Exportar transações para CSV")
+    print("10 - Exibir resumo mensal")
+    print("11 - Despesas por categoria")
+    print("12 - Gráfico financeiro")
+    print("13 - Sair")
+    
 
     print("=" * 35)
 
@@ -67,11 +77,24 @@ def main():
             pesquisar_por_periodo()
 
         elif opcao == "9":
+            exportar_transacoes_csv()
+
+        elif opcao == "10":
+            exibir_resumo_mensal()
+
+        elif opcao == "11":
+            exibir_despesas_por_categoria()
+
+        elif opcao == "12":
+            exibir_grafico_financeiro()
+
+        elif opcao == "13":
             print("Obrigado por utilizar o FinanceFlow!")
             break
 
         else:
             print("Opção inválida. Tente novamente.")
+
 
 
 if __name__ == "__main__":

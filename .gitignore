@@ -12,3 +12,6 @@ financeflow_backup.db
 
 # Configurações do VS Code
 .vscode/
+
+# Relatórios exportados
+exports/

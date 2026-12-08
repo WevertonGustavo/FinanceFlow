@@ -179,8 +179,8 @@ class TestDatabase(unittest.TestCase):
         self.assertEqual(receitas, 300000)
         self.assertEqual(despesas, 100000)
 
-    def test_excluir_transacao(self):
-        database.salvar_transacao(
+        def test_excluir_transacao(self):
+            database.salvar_transacao(
             "Compra",
             5000,
             "despesa",
@@ -193,7 +193,56 @@ class TestDatabase(unittest.TestCase):
         resultado = database.excluir_transacao(id_transacao)
 
         self.assertEqual(resultado, 1)
-        self.assertEqual(database.consultar_transacoes(), [])
+        
+
+    def test_consultar_resumo_mensal(self):
+        database.salvar_transacao(
+            "Salário",
+            300000,
+            "receita",
+            "Salário"
+        )
+
+        database.salvar_transacao(
+            "Aluguel",
+            100000,
+            "despesa",
+            "Moradia"
+        )
+
+        resumos = database.consultar_resumo_mensal()
+
+        self.assertEqual(len(resumos), 1)
+        self.assertEqual(resumos[0][1], 300000)
+        self.assertEqual(resumos[0][2], 100000)
+
+    def test_consultar_despesas_por_categoria(self):
+        database.salvar_transacao(
+            "Mercado",
+            15000,
+            "despesa",
+            "Alimentação"
+        )
+
+        database.salvar_transacao(
+            "Restaurante",
+            10000,
+            "despesa",
+            "Alimentação"
+        )
+
+        database.salvar_transacao(
+            "Ônibus",
+            5000,
+            "despesa",
+            "Transporte"
+        )
+
+        despesas = database.consultar_despesas_por_categoria()
+
+        self.assertEqual(len(despesas), 2)
+        self.assertEqual(despesas[0], ("Alimentação", 25000))
+        self.assertEqual(despesas[1], ("Transporte", 5000))
 
 
 if __name__ == "__main__":

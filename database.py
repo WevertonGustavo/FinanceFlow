@@ -272,3 +272,58 @@ def testar_integridade():
         print(f"\nIntegridade do banco: {resultado}")
 
 
+def consultar_resumo_mensal():
+    with conexao_segura() as conexao:
+        cursor = conexao.cursor()
+
+        cursor.execute("""
+            SELECT
+                strftime('%Y-%m', data_registro) AS mes,
+
+                COALESCE(
+                    SUM(CASE
+                        WHEN tipo = 'receita'
+                        THEN valor_centavos
+                        ELSE 0
+                    END), 0
+                ),
+
+                COALESCE(
+                    SUM(CASE
+                        WHEN tipo = 'despesa'
+                        THEN valor_centavos
+                        ELSE 0
+                    END), 0
+                )
+
+            FROM transacoes
+
+            GROUP BY strftime('%Y-%m', data_registro)
+
+            ORDER BY mes DESC
+        """)
+
+        resumos = cursor.fetchall()
+
+    return resumos
+
+
+def consultar_despesas_por_categoria():
+    with conexao_segura() as conexao:
+        cursor = conexao.cursor()
+
+        cursor.execute("""
+            SELECT
+                categoria,
+                SUM(valor_centavos)
+            FROM transacoes
+            WHERE tipo = 'despesa'
+            GROUP BY categoria
+            ORDER BY SUM(valor_centavos) DESC
+        """)
+
+        despesas = cursor.fetchall()
+
+    return despesas
+
+
