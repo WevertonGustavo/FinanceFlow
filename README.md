@@ -2,17 +2,20 @@
 
 A personal finance management system built with Python and SQLite.
 
-FinanceFlow is a command-line application designed to help users manage their personal finances by recording income and expenses, tracking balances, organizing transactions, and generating financial summaries.
+FinanceFlow is a command-line application designed to help users manage their personal finances by recording income and expenses, tracking balances, organizing transactions, and generating financial reports.
 
 ## Features
 
 - Register income and expenses.
 - Categorize financial transactions.
-- Check current balance.
+- Check current financial balance.
 - List transaction history.
 - Edit and delete transactions.
 - Search transactions by type and category.
 - Filter transactions by date period.
+- Export transactions to CSV.
+- Generate monthly financial summaries.
+- Generate expense reports by category.
 - Store financial data using SQLite.
 - Validate monetary values and user input.
 - Automated tests using Python's unittest framework.
@@ -21,6 +24,7 @@ FinanceFlow is a command-line application designed to help users manage their pe
 
 - Python
 - SQLite
+- CSV
 - unittest
 - Git and GitHub
 
@@ -29,12 +33,15 @@ FinanceFlow is a command-line application designed to help users manage their pe
 ```text
 FinanceFlow/
 ├── tests/
-│   └── test_database.py
+│   ├── test_database.py
+│   └── test_export.py
+├── exports/
 ├── .gitignore
 ├── main.py
 ├── database.py
 ├── transactions.py
 ├── reports.py
+├── export.py
 └── README.md
 ```
 
@@ -75,6 +82,8 @@ python -m unittest discover -s tests -v
 FinanceFlow uses SQLite to store transactions locally.
 
 The database is created automatically when the application starts.
+
+Financial values are stored as integer cents to avoid floating-point precision issues.
 
 ## Project Status
 
