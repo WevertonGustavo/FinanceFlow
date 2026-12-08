@@ -29,6 +29,18 @@ FinanceFlow helps users manage personal finances by recording income and expense
 - **unittest**
 - **Git and GitHub**
 
+## Screenshots
+
+### Transaction Registration
+![Transaction Registration](screenshots/transaction-registration.png)
+
+### Monthly Financial Summary
+![Monthly Financial Summary](screenshots/monthly-summary.png)
+
+### Financial Chart
+![Financial Chart](screenshots/financial-chart.png)
+
+
 ## Project Structure
 
 ```text
