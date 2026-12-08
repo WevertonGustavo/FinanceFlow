@@ -1,0 +1,14 @@
+
+# Ambiente virtual
+.venv/
+
+# Arquivos Python temporários
+__pycache__/
+*.py[cod]
+
+# Banco de dados local
+financeflow.db
+financeflow_backup.db
+
+# Configurações do VS Code
+.vscode/
