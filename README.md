@@ -32,7 +32,10 @@ FinanceFlow helps users manage personal finances by recording income and expense
 ## Screenshots
 
 ### Transaction Registration
-![Transaction Registration](screenshots/transaction-registration.png)
+
+![Transaction Registration - Step 1](screenshots/transaction-registration-1.png)
+
+![Transaction Registration - Step 2](screenshots/transaction-registration-2.png)
 
 ### Monthly Financial Summary
 ![Monthly Financial Summary](screenshots/monthly-summary.png)
