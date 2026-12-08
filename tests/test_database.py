@@ -145,6 +145,7 @@ class TestDatabase(unittest.TestCase):
         self.patch_banco.stop()
         self.diretorio_temporario.cleanup()
 
+    
     def test_salvar_e_consultar_transacao(self):
         database.salvar_transacao(
             "Salário",
@@ -179,8 +180,8 @@ class TestDatabase(unittest.TestCase):
         self.assertEqual(receitas, 300000)
         self.assertEqual(despesas, 100000)
 
-        def test_excluir_transacao(self):
-            database.salvar_transacao(
+    def test_excluir_transacao(self):
+        database.salvar_transacao(
             "Compra",
             5000,
             "despesa",
@@ -193,6 +194,8 @@ class TestDatabase(unittest.TestCase):
         resultado = database.excluir_transacao(id_transacao)
 
         self.assertEqual(resultado, 1)
+        self.assertEqual(database.consultar_transacoes(), [])
+
         
 
     def test_consultar_resumo_mensal(self):

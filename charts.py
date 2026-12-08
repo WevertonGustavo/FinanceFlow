@@ -1,16 +1,12 @@
+
 import sqlite3
 
 from database import calcular_totais
+from formatting import formatar_valor_centavos
 
 def formatar_moeda(valor_centavos):
-    valor = valor_centavos / 100
+    return f"R$ {formatar_valor_centavos(valor_centavos)}"
 
-    formatado = f"{valor:,.2f}"
-    formatado = formatado.replace(",", "X")
-    formatado = formatado.replace(".", ",")
-    formatado = formatado.replace("X", ".")
-
-    return f"R$ {formatado}"
 
 def exibir_grafico_financeiro():
     print("\n========== GRÁFICO FINANCEIRO ==========")
@@ -47,7 +43,7 @@ def exibir_grafico_financeiro():
         print(
             f"\n{nome:<10} | "
             f"{barra:<30} "
-            f"{formatar_moeda(valor)}"
+            f"R$ {formatar_valor_centavos(valor)}"
         )
 
     print("\n========================================")

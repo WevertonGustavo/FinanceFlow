@@ -1,3 +1,4 @@
+from formatting import formatar_valor_centavos
 from database import (
     consultar_transacoes,
     calcular_totais,
@@ -11,8 +12,7 @@ from datetime import datetime
 
 
 def formatar_dinheiro(valor_centavos):
-    valor = valor_centavos / 100
-    return f"R$ {valor:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+    return f"R$ {formatar_valor_centavos(valor_centavos)}"
 
 
 def consultar_saldo():
@@ -182,34 +182,34 @@ def exibir_resumo_mensal():
         saldo = receitas - despesas
 
         print(f"\nMês: {mes}")
-        print(f"Receitas: R$ {receitas / 100:.2f}")
-        print(f"Despesas: R$ {despesas / 100:.2f}")
-        print(f"Saldo: R$ {saldo / 100:.2f}")
+        print(f"Receitas: {formatar_dinheiro(receitas)}")
+        print(f"Despesas: {formatar_dinheiro(despesas)}")
+        print(f"Saldo: {formatar_dinheiro(saldo)}")
 
-    print("\n===================================")
+        print("\n===================================")
+
 
 def exibir_despesas_por_categoria():
-    print("\n====== DESPESAS POR CATEGORIA ======")
-
     try:
         despesas = consultar_despesas_por_categoria()
 
-    except sqlite3.Error:
-        print("Não foi possível consultar as despesas por categoria.")
-        return
+        if not despesas:
+            print("\nNão existem despesas registradas.")
+            return
 
-    if not despesas:
-        print("Nenhuma despesa cadastrada.")
-        return
+        print("\n========== DESPESAS POR CATEGORIA ==========")
 
-    total_geral = 0
+        total_geral = 0
 
-    for categoria, valor_centavos in despesas:
-        valor = valor_centavos / 100
-        total_geral += valor_centavos
+        for categoria, valor in despesas:
+            print(f"{categoria}: {formatar_dinheiro(valor)}")
+            total_geral += valor
 
-        print(f"\n{categoria}: R$ {valor:.2f}")
+        print("-------------------------------------------")
+        print(f"Total de despesas: {formatar_dinheiro(total_geral)}")
+        print("===========================================")
 
-    print(f"\nTotal de despesas: R$ {total_geral / 100:.2f}")
-    print("====================================")
+    except sqlite3.Error as erro:
+        print(f"\nErro ao consultar despesas por categoria: {erro}")
+
 

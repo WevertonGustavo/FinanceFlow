@@ -1,9 +1,9 @@
-
 import csv
 from datetime import datetime
 from pathlib import Path
 
 from database import consultar_transacoes
+from formatting import formatar_valor_csv
 
 
 def exportar_transacoes_csv():
@@ -18,7 +18,7 @@ def exportar_transacoes_csv():
         pasta_exports.mkdir(exist_ok=True)
 
         nome_arquivo = (
-            f"financeflow_{datetime.now():%Y%m%d_%H%M%S}.csv"
+            f"financeflow_{datetime.now():%Y%m%d_%H%M%S_%f}.csv"
         )
 
         caminho_arquivo = pasta_exports / nome_arquivo
@@ -41,11 +41,19 @@ def exportar_transacoes_csv():
                 "Categoria"
             ])
 
-            for id_transacao, descricao, valor_centavos, tipo, data, categoria in transacoes:
+            for (
+                id_transacao,
+                descricao,
+                valor_centavos,
+                tipo,
+                data,
+                categoria
+            ) in transacoes:
+
                 escritor.writerow([
                     id_transacao,
                     descricao,
-                    f"{valor_centavos / 100:.2f}".replace(".", ","),
+                    formatar_valor_csv(valor_centavos),
                     tipo,
                     data,
                     categoria
